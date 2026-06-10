@@ -1,0 +1,22 @@
+[project]
+name = "dataeval"
+version = "0.1.0"
+description = "Dataset quality evaluation platform."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+]
+
+[project.scripts]
+dataeval = "dataeval.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dataeval*"]
+
+[tool.setuptools.package-data]
+dataeval = ["spec/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

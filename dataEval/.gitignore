@@ -1,0 +1,55 @@
+.DS_Store
+Thumbs.db
+
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts
+runtime/*
+!runtime/.gitkeep
+*.log
+*.pid
+*.tmp
+*.bak
+*.swp
+temp
+tmp/
+
+# Local database files
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Large or downloaded datasets
+runtime/datasets/
+datasets/
+data/
+downloads/
+
+# Reports generated only for local debugging
+reports/*.tmp
+reports/local-*
+
+# Frontend / build artifacts
+node_modules/
+dist/
+build/
+.vite/
+ # Local research workbooks *.xlsx 

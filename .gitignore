@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+backend/.tmp_pytest/
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/tsconfig.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime workspaces and databases
+backend/workspace/
+!backend/workspace/
+backend/workspace/*
+!backend/workspace/registry.sqlite
+!backend/workspace/uploads/
+backend/workspace/uploads/*
+!backend/workspace/uploads/ds_e6b6dcea4c/
+!backend/workspace/uploads/ds_e6b6dcea4c/coco_tt.zip
+!backend/workspace/uploads/ds_e6b6dcea4c/archive/
+!backend/workspace/uploads/ds_e6b6dcea4c/archive/images/
+!backend/workspace/uploads/ds_e6b6dcea4c/archive/images/a.jpg
+!backend/workspace/uploads/ds_e6b6dcea4c/archive/images/b.jpg
+!backend/workspace/uploads/ds_e6b6dcea4c/archive/labels/
+!backend/workspace/uploads/ds_e6b6dcea4c/archive/labels/a.txt
+!backend/workspace/uploads/ds_e6b6dcea4c/archive/labels/b.txt
+backend/backend/
+dataEval/runtime/
+!dataEval/runtime/
+dataEval/runtime/*
+!dataEval/runtime/.gitkeep
+!dataEval/runtime/dataeval.db
+dataEval/temp/
+tmp/
+*.sqlite
+*.sqlite3
+*.db
+!backend/workspace/registry.sqlite
+!dataEval/runtime/dataeval.db
+
+# Logs and process files
+*.log
+*.err.log
+*.pid
+backend-*.log
+backend-*.err.log
+dataeval-*.log
+dataeval-*.err.log
+frontend-*.log
+frontend-*.err.log
+
+# Generated reports and Office temp files
+docs/~$*
+~$*.docx
+
+# Local generated media / scratch files
+21.jpg
+test.jpg
+test2.jpg
+request_image.py
+dataEval/*.xlsx
+
+# Local Codex / worktree artifacts
+.superpowers/
+.worktrees/

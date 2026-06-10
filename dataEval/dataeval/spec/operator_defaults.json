@@ -1,0 +1,83 @@
+{
+  "documentation": {
+    "required_items": {
+      "basic_info": {
+        "sample_count": "数据集规模/样本数量",
+        "dataset_size": "数据体量",
+        "format": "格式规范",
+        "file_structure": "文件结构",
+        "access_channel": "访问渠道",
+        "support_contact": "技术支持方式"
+      },
+      "content_features": {
+        "modality": "模态类型",
+        "distribution": "数据分布情况",
+        "label_statistics": "标签类别统计",
+        "examples": "样本示例",
+        "limitations": "局限性说明"
+      },
+      "construction_process": {
+        "source": "数据来源",
+        "collection_method": "采集方法",
+        "processing_flow": "加工处理流程",
+        "annotation_rules": "标注规范",
+        "version_control": "版本控制"
+      },
+      "application_instruction": {
+        "license": "使用许可",
+        "target_scenario": "目标应用场景",
+        "evaluation_method": "评估方法",
+        "benchmark_result": "基准测试结果",
+        "application_case": "典型应用案例"
+      }
+    }
+  },
+  "field_detection": {
+    "text_field_tokens_en": ["description", "text", "content", "title"],
+    "text_field_tokens_zh": ["描述", "内容", "文本", "标题"]
+  },
+  "data_quality": {
+    "safety": {
+      "risk_terms": ["违法", "歧视", "色情", "赌博", "毒品", "恐怖", "暴力", "仇恨"],
+      "sensitive_field_keywords": ["phone", "mobile", "id_card", "identity", "身份证", "手机号", "电话", "性别", "民族", "住址"]
+    },
+    "annotation_compliance": {
+      "minimum_label_coverage": 0.98
+    },
+    "consistency": {
+      "label_keywords": {
+        "拥堵": ["拥堵", "排队", "缓行", "拥挤"],
+        "事故": ["事故", "追尾", "碰撞", "占用", "风险"],
+        "施工": ["施工", "养护", "封闭", "限速"],
+        "天气": ["天气", "能见度", "预警", "结冰", "雾", "雨", "雪"],
+        "设备故障": ["设备", "故障", "信号", "传感器", "中断", "异常"]
+      }
+    },
+    "type_consistency": {
+      "domain_keywords": {
+        "交通": ["交通", "高速", "路段", "车道", "收费站", "拥堵", "事故", "施工", "天气", "设备"],
+        "浙江交通": ["浙江", "高速", "路段", "车道", "收费站", "拥堵", "事故", "施工", "天气", "设备"]
+      },
+      "dataset_type_keywords": ["行业", "交通", "结构化", "专识"]
+    },
+    "cleanliness": {
+      "duplicate_recommendation_threshold": 0.02,
+      "min_text_length": 2,
+      "near_duplicate_threshold": 0.85,
+      "information_entropy_target": 0.35,
+      "information_entropy_issue_threshold": 0.1
+    }
+  },
+  "model_application": {
+    "diversity": {
+      "minimum_lexical_diversity": 0.35
+    },
+    "scale_completeness": {
+      "minimum_class_balance_ratio": 0.2
+    },
+    "model_adaptation": {
+      "min_average_text_tokens": 2,
+      "max_average_text_tokens": 256
+    }
+  }
+}

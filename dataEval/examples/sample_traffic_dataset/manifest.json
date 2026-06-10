@@ -1,0 +1,66 @@
+{
+  "dataset_id": "traffic-events-demo",
+  "name": "交通事件样例数据集",
+  "dataset_type": "结构化事件数据集",
+  "domain": "浙江交通",
+  "files": [
+    {
+      "path": "events.csv",
+      "format": "csv",
+      "encoding": "utf-8"
+    }
+  ],
+  "schema": {
+    "fields": {
+      "event_id": {"type": "string", "required": true},
+      "road_section": {"type": "string", "required": true},
+      "toll_station": {"type": "string", "required": false},
+      "event_type": {"type": "string", "required": true},
+      "severity": {"type": "string", "required": true},
+      "weather": {"type": "string", "required": false},
+      "occurred_at": {"type": "date", "required": true},
+      "description": {"type": "string", "required": true},
+      "disposal_status": {"type": "string", "required": false}
+    }
+  },
+  "labels": {
+    "field": "event_type",
+    "classes": ["拥堵", "事故", "施工", "天气", "设备故障"]
+  },
+  "expectations": {
+    "minimum_samples": 10,
+    "timestamp_field": "occurred_at",
+    "max_age_days": 730
+  },
+  "documentation": {
+    "basic_info": {
+      "sample_count": "12 条交通事件样例",
+      "dataset_size": "小型 CSV 样例数据",
+      "format": "CSV",
+      "file_structure": "One events.csv file",
+      "access_channel": "仓库 examples 目录",
+      "support_contact": "项目维护者"
+    },
+    "content_features": {
+      "modality": "结构化表格数据",
+      "distribution": "覆盖多类交通事件和天气条件",
+      "label_statistics": "由评估器统计 event_type 字段分布",
+      "examples": "events.csv 包含样例行",
+      "limitations": "仅为演示数据，不代表生产数据"
+    },
+    "construction_process": {
+      "source": "合成演示记录",
+      "collection_method": "人工构造",
+      "processing_flow": "CSV 标准化",
+      "annotation_rules": "event_type 使用清单配置的类别体系",
+      "version_control": "Git"
+    },
+    "application_instruction": {
+      "license": "内部演示",
+      "target_scenario": "交通事件数据集质量评估流程",
+      "evaluation_method": "dataEval MVP 检测算子",
+      "benchmark_result": "演示数据暂不适用",
+      "application_case": "看板联调验证"
+    }
+  }
+}

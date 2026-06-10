@@ -1,0 +1,52 @@
+{
+  "examples": [
+    {
+      "id": "ped-example-1",
+      "label": "示例 1",
+      "input": "pedestrian/ped-example-1-input.jpg",
+      "result": "pedestrian/ped-example-1-result.jpg",
+      "x": 0.581,
+      "y": 0.728
+    },
+    {
+      "id": "ped-example-2",
+      "label": "示例 2",
+      "input": "pedestrian/ped-example-2-input.jpg",
+      "result": "pedestrian/ped-example-2-result.jpg",
+      "x": 0.609,
+      "y": 0.626
+    },
+    {
+      "id": "ped-example-3",
+      "label": "示例 3",
+      "input": "pedestrian/ped-example-3-input.jpg",
+      "result": "pedestrian/ped-example-3-result.jpg",
+      "x": 0.639,
+      "y": 0.702
+    },
+    {
+      "id": "ped-example-4",
+      "label": "示例 4",
+      "input": "pedestrian/ped-example-4-input.jpg",
+      "result": "pedestrian/ped-example-4-result.jpg",
+      "x": 0.851,
+      "y": 0.8
+    },
+    {
+      "id": "ped-example-5",
+      "label": "示例 5",
+      "input": "pedestrian/ped-example-5-input.jpg",
+      "result": "pedestrian/ped-example-5-result.jpg",
+      "x": 0.426,
+      "y": 0.89
+    },
+    {
+      "id": "ped-example-6",
+      "label": "示例 6",
+      "input": "pedestrian/ped-example-6-input.jpg",
+      "result": "pedestrian/ped-example-6-result.jpg",
+      "x": 0.846,
+      "y": 0.851
+    }
+  ]
+}

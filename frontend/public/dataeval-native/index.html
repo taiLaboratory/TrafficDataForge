@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dataEval 数据集质量评估平台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">D</span>
+          <div>
+            <strong>dataEval</strong>
+            <p>数据集质量评估平台</p>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="平台模块">
+          <button class="nav-item active" type="button" data-page="overview">总览</button>
+          <button class="nav-item" type="button" data-page="datasets">数据集管理</button>
+          <button class="nav-item" type="button" data-page="evaluation">自动化评估</button>
+          <button class="nav-item" type="button" data-page="results">评估结果</button>
+          <button class="nav-item" type="button" data-page="operators">算子管理</button>
+        </nav>
+        <div class="sidebar-note">
+          <span>规范主线</span>
+          <strong>3 大类 · 17 项指标 · 30 个检测算子</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="page active" id="page-overview">
+          <section class="dashboard-hero" id="overview-hero"></section>
+          <div class="stats-grid" id="overview-stats"></div>
+          <div class="content-grid overview-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">系统动态</p>
+                  <h2>公告与活动</h2>
+                </div>
+              </div>
+              <div class="empty-block">
+                <strong>暂无系统动态数据</strong>
+                <p>当前后台未提供公告、活动或广告位数据，因此此模块暂时留空。</p>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">当前状态</p>
+                  <h2>平台数据统计</h2>
+                </div>
+              </div>
+              <div class="summary-list" id="overview-summary"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="page-datasets">
+          <div class="toolbar">
+            <input class="search-input" id="dataset-search" type="search" placeholder="查询数据集名称、领域或类型" />
+            <div class="toolbar-actions">
+              <button class="ghost-action" type="button" disabled>上传数据集</button>
+              <button class="ghost-action" type="button" disabled>下载数据集</button>
+              <button class="ghost-action" type="button" disabled>删除数据集</button>
+            </div>
+          </div>
+          <div class="content-grid dual-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">数据集管理</p>
+                  <h2>数据集列表</h2>
+                </div>
+              </div>
+              <div class="list-table">
+                <div class="list-head dataset-columns">
+                  <span>名称</span>
+                  <span>领域</span>
+                  <span>类型</span>
+                  <span>样本数</span>
+                  <span>状态</span>
+                </div>
+                <div id="dataset-list"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="page-dataset-detail">
+          <div class="detail-page-shell">
+            <button class="back-link" type="button" data-page="datasets">返回数据集列表</button>
+            <div id="dataset-detail"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-evaluation">
+          <section class="evaluation-command-hero">
+            <div class="evaluation-command-copy">
+              <p class="eyebrow">自动化评估工作台</p>
+              <h2>从 Manifest 到评估结果，一屏完成配置、发起和回看</h2>
+              <p>聚焦真实数据集接入、规则执行和质量回写，把当前最重要的信息前置展示，减少层层展开和重复扫视。</p>
+            </div>
+            <div class="evaluation-quick-stats" id="evaluation-quick-stats"></div>
+          </section>
+          <div class="content-grid dual-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">自动化评估</p>
+                  <h2>评估任务配置</h2>
+                </div>
+              </div>
+              <div class="form-grid evaluation-config-grid">
+                <label class="field evaluation-select-field">
+                  <span>选择已登记数据集</span>
+                  <select id="evaluation-dataset"></select>
+                </label>
+                <label class="field evaluation-manifest-field">
+                  <span>Manifest 路径确认</span>
+                  <input id="evaluation-manifest-path" type="text" placeholder="例如：examples/sample_traffic_dataset/manifest.json" />
+                </label>
+              </div>
+              <div class="evaluation-selection-preview" id="evaluation-selection-preview"></div>
+              <div class="operator-picker" id="evaluation-operator-picker"></div>
+              <div class="action-row">
+                <button class="primary-action" id="evaluation-submit" type="button">开始自动化评估</button>
+                <button class="ghost-action" id="evaluation-refresh-tasks" type="button">刷新状态</button>
+                <button class="ghost-action" type="button" data-page="evaluation-status">查看执行状态</button>
+              </div>
+              <p class="inline-note" id="evaluation-feedback">将调用后台 API 执行评估，完成后自动刷新任务和结果。</p>
+              <div class="evaluation-hint-list">
+                <div class="evaluation-hint-card">
+                  <span>执行方式</span>
+                  <strong>同步评估</strong>
+                  <p>当前版本会等待后台完成评估后再自动刷新结果。</p>
+                </div>
+                <div class="evaluation-hint-card">
+                  <span>数据接入</span>
+                  <strong>Manifest 驱动</strong>
+                  <p>可直接使用已登记数据集，也可手动输入新的 manifest 路径发起评估。</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="page-evaluation-status">
+          <div class="detail-page-shell">
+            <button class="back-link" type="button" data-page="evaluation">返回自动化评估</button>
+            <div id="evaluation-status-page"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-results">
+          <section class="results-hero" id="results-hero"></section>
+          <div class="stats-grid" id="result-stats"></div>
+          <div class="toolbar">
+            <input class="search-input" id="result-search" type="search" placeholder="查询数据集名称或领域" />
+          </div>
+          <div class="content-grid dual-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">评估结果</p>
+                  <h2>结果列表</h2>
+                </div>
+              </div>
+              <div class="list-table">
+                <div class="list-head result-columns">
+                  <span>数据集</span>
+                  <span>总评分</span>
+                  <span>风险等级</span>
+                  <span>高质量候选</span>
+                  <span>最近评估时间</span>
+                </div>
+                <div id="result-list"></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" id="page-result-detail">
+          <div class="detail-page-shell">
+            <button class="back-link" type="button" data-page="results">返回结果列表</button>
+            <div id="result-detail"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-operators">
+          <section class="operator-page-hero">
+            <div>
+              <p class="eyebrow">质量评估平台 / 算子管理</p>
+              <h2>高质量数据集评测算子管理</h2>
+              <p>面向《高质量数据集 质量评测规范》的指标算子体系管理，支撑数据治理、自动化评估与质量结果追溯。</p>
+            </div>
+            <div class="operator-hero-actions">
+              <span class="operator-update-time" id="operator-last-updated">最近更新：暂无</span>
+              <button class="primary-action" type="button" disabled>新增算子</button>
+              <button class="ghost-action" type="button" disabled>导出配置</button>
+            </div>
+          </section>
+          <div class="stats-grid operator-stats-grid" id="operator-stats"></div>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">算子管理</p>
+                <h2>算子列表</h2>
+              </div>
+            </div>
+            <div class="operator-table" id="operator-tree"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <div class="modal-shell" id="operator-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-operator-modal></div>
+      <section class="operator-detail-modal" role="dialog" aria-modal="true" aria-labelledby="operator-modal-title">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">算子详情</p>
+            <h2 id="operator-modal-title">算子介绍</h2>
+          </div>
+          <button class="modal-close" type="button" data-close-operator-modal>关闭</button>
+        </div>
+        <div class="modal-body" id="operator-modal-body"></div>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
